@@ -1,0 +1,32 @@
+ function makePayment(){
+
+    const fname = document.getElementById('first-name').value;
+const lname = document.getElementById('last-name').value;
+const email = document.getElementById('email-addresss').value;
+const fullname= fname + ' ' + Lname; 
+const contact = document.getElementById('contact').value;
+    FlutterwaveCheckout({
+      public_key: "FLWPUBK_TEST-cd1a23a58029af7a2917e9d7313d99e6-X",
+      tx_ref: 'CSH'+Math.floor((Math.random() * 1000000000) + 1),
+      amount: 1500,
+      currency: "NGN",
+      payment_options: "card, banktransfer, ussd",
+      redirect_url: "http://localhost/cshelpa/view/verify_payment.php",
+      meta: {
+        consumer_id: 23,
+        consumer_mac: "92a3-912ba-1192a",
+      },
+      customer: {
+        email: email,
+        phone_number: contact,
+        name: fullname,
+      },
+      customizations: {
+        title: "The Titanic Store",
+        description: "Payment for project material at cshelpa",
+        logo: "http://localhost/cshelpa/view/images/logo.png",
+      },
+    });
+  }
+
+</script>
